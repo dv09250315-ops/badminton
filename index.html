@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
 <title>球來就躲｜羽球排場小助手</title>
 <style>
 :root{
@@ -123,9 +125,10 @@ input:focus,select:focus{
 }
 
 .form-row{display:grid;grid-template-columns:1.2fr .8fr auto;gap:10px}
+.pair-form{display:grid;grid-template-columns:1fr 1fr auto;gap:10px}
 .setup-top{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:768px){
-  .form-row,.setup-top{grid-template-columns:1fr}
+  .form-row,.setup-top,.pair-form{grid-template-columns:1fr}
 }
 
 .btn{
@@ -347,21 +350,102 @@ th{background:#f3fbf7;color:#47675b;font-weight:800}
   font-weight:700
 }
 .swap-hint{font-size:12px;color:#a06000;flex:1}
+
+/* ===== 專業可愛羽球風（覆蓋樣式） ===== */
+:root{--ink:#23463a}
+body{
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  background:
+    radial-gradient(circle at 8% 0%,#e9fbf2 0,transparent 30%),
+    radial-gradient(circle at 95% 4%,#e8f3ff 0,transparent 28%),
+    linear-gradient(180deg,#f6fcf9 0,#f1f8f4 100%);
+  background-attachment:fixed;
+}
+.hero{
+  background:linear-gradient(135deg,#cdf2e2 0%,#e3f1ff 100%);
+  border:1px solid #bfe6d4;
+  padding:28px 24px;
+  border-radius:30px;
+}
+.hero::before{
+  content:"";position:absolute;inset:10px;
+  border:2px solid rgba(255,255,255,.85);border-radius:22px;pointer-events:none;
+  background:linear-gradient(90deg,transparent calc(50% - 1px),rgba(255,255,255,.85) calc(50% - 1px),rgba(255,255,255,.85) calc(50% + 1px),transparent calc(50% + 1px));
+}
+.hero::after{content:none}
+.hero > *{position:relative;z-index:1}
+.hero-badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:2px;color:#2f8a6e;background:rgba(255,255,255,.8);border-radius:999px;padding:4px 12px;margin-bottom:10px}
+.hero h1{font-size:26px;color:var(--ink);letter-spacing:.5px}
+.hero p{color:#4d6a5f}
+.hero-art{position:absolute!important;right:26px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:0;pointer-events:none;z-index:0!important}
+.hero-art svg{width:76px;height:76px;filter:drop-shadow(0 6px 8px rgba(79,174,145,.25))}
+.hero-art .shuttle{animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-8px) rotate(6deg)}}
+@media(max-width:560px){.hero-art{opacity:.3;right:10px}.hero h1{font-size:21px}}
+
+.tabs{position:sticky;top:0;z-index:20;padding:10px 0;margin:8px 0 14px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);background:linear-gradient(180deg,rgba(246,252,249,.96),rgba(246,252,249,.8))}
+.tab{padding:10px 18px;border-width:2px;box-shadow:0 3px 0 #dcece3}
+.tab.active{box-shadow:0 3px 0 #7cc9b0;color:#134a38}
+
+.card{border-radius:24px;box-shadow:0 8px 22px rgba(79,174,145,.10)}
+.section-title{color:var(--ink)}
+.section-title::before{
+  content:"";width:24px;height:24px;flex:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.2 16.5 4.5 4.5Q12 2 19.5 4.5l-4.7 12z' fill='white' stroke='%234fae91' stroke-width='1.4' stroke-linejoin='round'/%3E%3Cpath d='M8 10.5c2.6 1 5.4 1 8 0M12 3.4v13M9 4l1.2 12.5M15 4l-1.2 12.5' stroke='%239ad9c6' stroke-width='1' fill='none'/%3E%3Ccircle cx='12' cy='19.3' r='3' fill='%23ffd46f' stroke='%23e0a92f' stroke-width='1.2'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+
+.btn{box-shadow:0 4px 0 rgba(0,0,0,.10)}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.10)}
+.pill{box-shadow:0 3px 0 rgba(0,0,0,.08)}
+
+.court-box{border:2px solid #bfe6d4;border-radius:26px}
+.court-hd{background:linear-gradient(180deg,#f2fcf7,#fff);border-bottom:none;padding-bottom:6px}
+.court-bd{
+  margin:6px 12px 12px;padding:14px 12px;
+  border:3px solid #fff;border-radius:16px;
+  background:linear-gradient(180deg,#cfeedd,#c3e8d3);
+  box-shadow:0 0 0 2px #a9dcc5,inset 0 0 0 3px rgba(255,255,255,.35);
+}
+.net{
+  height:12px;margin:2px -12px 10px;position:relative;border-radius:3px;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.95) 0 5px,rgba(255,255,255,.25) 5px 9px);
+  border-top:3px solid #fff;border-bottom:2px solid rgba(255,255,255,.7);
+}
+.net::after{
+  content:"NET";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  font-size:9px;font-weight:800;letter-spacing:3px;color:#4fae91;background:#cbebda;padding:0 6px;border-radius:6px;
+}
+.court-bd .timer-big{color:#23634f}
+.court-bd [style*="border-top:1px solid #e8e5dd"]{border-top:2px dashed rgba(255,255,255,.9)!important}
+.court-bd span[style*="min-width:58px"]{color:#2f6350!important}
+.court-bd .hint{color:#3d6b59}
+
+.sn,.counter-num,.timer-big{font-family:"Fredoka","Noto Sans TC",sans-serif}
+.sc{border-radius:20px;position:relative;overflow:hidden}
+.sc::after{content:"";position:absolute;right:-12px;top:-12px;width:42px;height:42px;border-radius:50%;background:rgba(154,217,198,.22)}
+.next-card{border-radius:24px}
+.footer-cute{text-align:center;color:var(--sub);font-size:12px;margin-top:24px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="hero">
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 64 64"><g transform="rotate(35 32 32)"><ellipse cx="32" cy="20" rx="13" ry="17" fill="#fff" fill-opacity=".7" stroke="#4fae91" stroke-width="3"/><path d="M32 3v34M19 20h26M22 9c6 3 14 3 20 0M22 31c6-3 14-3 20 0" stroke="#9ad9c6" stroke-width="1.2" fill="none"/><path d="M32 37v13" stroke="#4fae91" stroke-width="4" stroke-linecap="round"/><rect x="29" y="48" width="6" height="12" rx="3" fill="#ffb366"/></g></svg>
+      <svg class="shuttle" viewBox="0 0 24 24"><path d="M9.2 16.5 4.5 4.5Q12 2 19.5 4.5l-4.7 12z" fill="#fff" stroke="#4fae91" stroke-width="1.3" stroke-linejoin="round"/><path d="M8 10.5c2.6 1 5.4 1 8 0M12 3.4v13M9 4l1.2 12.5M15 4l-1.2 12.5" stroke="#9ad9c6" stroke-width=".9" fill="none"/><circle cx="12" cy="19.3" r="3" fill="#ffd46f" stroke="#e0a92f" stroke-width="1.2"/></svg>
+    </div>
+    <div class="hero-badge">BADMINTON COURT MANAGER</div>
     <h1>球來就躲 · 羽球排場小助手</h1>
     <p>可愛一點、排場快一點、打球順一點 🏸</p>
   </div>
 
   <div class="tabs">
-    <button class="tab active" onclick="goTab('setup')">設定</button>
-    <button class="tab" onclick="goTab('players')">球員</button>
-    <button class="tab" onclick="goTab('courts')">球場</button>
-    <button class="tab" onclick="goTab('history')">今日紀錄</button>
-    <button class="tab" onclick="goTab('archive')">歷史資料</button>
+    <button class="tab active" onclick="goTab('setup')">⚙️ 設定</button>
+    <button class="tab" onclick="goTab('players')">👥 球員</button>
+    <button class="tab" onclick="goTab('courts')">🏸 球場</button>
+    <button class="tab" onclick="goTab('history')">📋 今日紀錄</button>
+    <button class="tab" onclick="goTab('archive')">🗂️ 歷史資料</button>
   </div>
 
   <div id="t-setup" class="panel active">
@@ -401,6 +485,8 @@ th{background:#f3fbf7;color:#47675b;font-weight:800}
       </div>
     </div>
 
+    <div id="pair-box-setup"></div>
+
     <div class="card">
       <div class="row-between">
         <div class="section-title mb0">目前球員</div>
@@ -421,6 +507,8 @@ th{background:#f3fbf7;color:#47675b;font-weight:800}
       <div class="subtle mt8" id="pcnt">尚無球員</div>
     </div>
 
+    <div id="pair-box-players"></div>
+
     <div class="card">
       <div class="section-title">球員列表</div>
       <div id="plist"></div>
@@ -440,6 +528,8 @@ th{background:#f3fbf7;color:#47675b;font-weight:800}
       </div>
       <div id="hstats" class="stats-grid mt12"></div>
     </div>
+
+    <div id="ball-box"></div>
 
     <div class="card">
       <div class="section-title">球員統計</div>
@@ -470,6 +560,7 @@ th{background:#f3fbf7;color:#47675b;font-weight:800}
       <div id="archive-list"></div>
     </div>
   </div>
+  <div class="footer-cute">🏸 打球愉快 · 球來就躲！</div>
 </div>
 
 <script>
@@ -478,11 +569,13 @@ const TODAY=new Date().toLocaleDateString('zh-TW',{year:'numeric',month:'2-digit
 let S={
   numCourts:2,
   players:[],
+  pairs:[],           // 綁定同隊：[['小明','小華'], ...]
   courts:[],
   nextQueue:[],
   nextPinned:false,   // 手動調換過「下一場」後，鎖定順序不再自動重排
   history:{},
   gameLog:[],
+  ballCount:0,        // 今日用球（顆）
   archives:{},
   lastSaved:TODAY
 };
@@ -519,6 +612,7 @@ function load(){
     const d=JSON.parse(raw);
     S.numCourts=d.numCourts||2;
     S.players=d.players||[];
+    S.pairs=Array.isArray(d.pairs)?d.pairs:[];
     // 球場狀態不會被保存，重新載入時還沒排場，所以沒有人算晚到
     S.players.forEach(p=>p.isLate=false);
     S.archives=d.archives||{};
@@ -526,10 +620,12 @@ function load(){
     if(d.lastSaved===TODAY){
       S.history=d.history||{};
       S.gameLog=d.gameLog||[];
+      S.ballCount=Number(d.ballCount)||0;
       gameSeq=S.gameLog.length;
     }else{
       S.history={};
       S.gameLog=[];
+      S.ballCount=0;
       S.lastSaved=TODAY;
       gameSeq=0;
       lastPlayers=[];
@@ -647,6 +743,9 @@ function removeP(id){
   // 今日球員統計同步移除
   delete S.history[playerName];
 
+  // 綁定關係同步移除
+  S.pairs=S.pairs.filter(pr=>!pr.includes(playerName));
+
   // 剛打完名單也移除，避免防連打邏輯誤判
   lastPlayers = lastPlayers.filter(n=>n!==playerName);
 
@@ -677,9 +776,11 @@ function syncPcnt(){
     const el=document.getElementById(id);
     if(el)el.textContent=t;
   });
+  renderPairUI();
 }
 function syncSetup(){
   document.getElementById('court-num-disp').textContent=S.numCourts;
+  renderPairUI();
 }
 function renderPSetup(){
   const el=document.getElementById('plist-setup');
@@ -692,6 +793,7 @@ function renderPSetup(){
     <div class="prow">
       <span style="font-weight:700">${p.name}</span>
       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end">
+        ${partnerOf(p.name) ? `<span class="tag" style="background:#E6F0FF;color:#1D4F85">🔗 ${partnerOf(p.name)}</span>` : ``}
         ${p.isLate ? `<span class="tag" style="background:#FFF4CC;color:#8A6500">晚到</span>` : ``}
         ${dotEl(p.level)}<span style="font-size:12px;color:${lvC(p.level).fg};font-weight:700">Lv${p.level}</span>
         <button class="btn btn-red btn-sm" onclick="removeP(${p.id})">移除</button>
@@ -710,6 +812,7 @@ function renderPlayers(){
     <div class="prow">
       <span style="font-weight:700">${p.name}</span>
       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end">
+        ${partnerOf(p.name) ? `<span class="tag" style="background:#E6F0FF;color:#1D4F85">🔗 ${partnerOf(p.name)}</span>` : ``}
         ${p.isLate ? `<span class="tag" style="background:#FFF4CC;color:#8A6500">晚到</span>` : ``}
         ${dotEl(p.level)}<span style="font-size:12px;color:${lvC(p.level).fg};font-weight:700">Lv${p.level}</span>
         <button class="btn btn-red btn-sm" onclick="removeP(${p.id})">移除</button>
@@ -718,14 +821,98 @@ function renderPlayers(){
   `).join('');
 }
 
+/* pairs 綁定同隊 */
+function partnerOf(name){
+  for(const pr of S.pairs){
+    if(pr[0]===name)return pr[1];
+    if(pr[1]===name)return pr[0];
+  }
+  return null;
+}
+function pairCardHTML(sfx){
+  const free=S.players.filter(p=>!partnerOf(p.name));
+  const opts=free.map(p=>`<option value="${encodeURIComponent(p.name)}">${p.name} · Lv${p.level}</option>`).join('');
+  const list=S.pairs.length
+    ? S.pairs.map((pr,i)=>`
+        <div class="prow">
+          <span style="font-weight:700">🔗 ${pr[0]} ＋ ${pr[1]}</span>
+          <button class="btn btn-red btn-sm" onclick="unbindPair(${i})">解除</button>
+        </div>`).join('')
+    : `<div class="subtle">目前沒有綁定的球員</div>`;
+  return `
+    <div class="card">
+      <div class="section-title">綁定同隊</div>
+      <div class="subtle">被綁定的兩位球員，排場時一定會在同一隊；手動調換時也會一起移動。</div>
+      <div class="pair-form mt12">
+        <select id="pairA-${sfx}"><option value="">選擇球員 1</option>${opts}</select>
+        <select id="pairB-${sfx}"><option value="">選擇球員 2</option>${opts}</select>
+        <button class="btn btn-mint" onclick="bindPair('${sfx}')">🔗 綁定</button>
+      </div>
+      <div class="mt12">${list}</div>
+    </div>`;
+}
+function renderPairUI(){
+  ['setup','players'].forEach(sfx=>{
+    const el=document.getElementById('pair-box-'+sfx);
+    if(el)el.innerHTML=pairCardHTML(sfx);
+  });
+}
+function bindPair(sfx){
+  const a=decodeURIComponent(document.getElementById('pairA-'+sfx).value);
+  const b=decodeURIComponent(document.getElementById('pairB-'+sfx).value);
+  if(!a||!b){alert('請選擇兩位球員');return;}
+  if(a===b){alert('請選擇不同的兩位球員');return;}
+  if(partnerOf(a)||partnerOf(b)){alert('其中一位已經有綁定的搭檔了');return;}
+  S.pairs.push([a,b]);
+  save();
+  renderPairUI();renderPSetup();renderPlayers();
+  if(S.courts.length){renderSwapBar();renderCourts();}
+}
+function unbindPair(i){
+  S.pairs.splice(i,1);
+  save();
+  renderPairUI();renderPSetup();renderPlayers();
+  if(S.courts.length){renderSwapBar();renderCourts();}
+}
+/* 讓綁定的兩人在排序後相鄰，且落在 2 人一格的位置，這樣每 4 人一組時不會被拆開 */
+function orderWithPairs(list){
+  if(!S.pairs.length)return list;
+  const idxOf=new Map(list.map((p,i)=>[p.name,i]));
+  const used=new Set(), slots=[], singles=[];
+  list.forEach((p,i)=>{
+    if(used.has(p.name))return;
+    const pn=partnerOf(p.name);
+    if(pn && idxOf.has(pn) && !used.has(pn)){
+      used.add(p.name);used.add(pn);
+      slots.push({idx:i,members:[p,list[idxOf.get(pn)]]});
+    }else{
+      used.add(p.name);
+      singles.push({p,i});
+    }
+  });
+  let tail=[];
+  for(let i=0;i<singles.length;i+=2){
+    if(i+1<singles.length)slots.push({idx:singles[i].i,members:[singles[i].p,singles[i+1].p]});
+    else tail=[singles[i].p];
+  }
+  slots.sort((a,b)=>a.idx-b.idx);
+  return slots.flatMap(s=>s.members).concat(tail);
+}
+
 /* arrange */
 function bestMatch4(pool){
   const [a,b,c,d]=pool;
-  return [
-    {tA:[a,b],tB:[c,d],diff:Math.abs(a.level+b.level-c.level-d.level)},
-    {tA:[a,c],tB:[b,d],diff:Math.abs(a.level+c.level-b.level-d.level)},
-    {tA:[a,d],tB:[b,c],diff:Math.abs(a.level+d.level-b.level-c.level)},
-  ].sort((x,y)=>x.diff-y.diff)[0];
+  const all=[
+    {tA:[a,b],tB:[c,d]},
+    {tA:[a,c],tB:[b,d]},
+    {tA:[a,d],tB:[b,c]},
+  ].map(m=>({...m,diff:Math.abs(m.tA[0].level+m.tA[1].level-m.tB[0].level-m.tB[1].level)}));
+  // 綁定的兩人不能被分到不同隊
+  const ok=all.filter(m=>!m.tA.some(x=>{
+    const pn=partnerOf(x.name);
+    return pn && m.tB.some(y=>y.name===pn);
+  }));
+  return (ok.length?ok:all).sort((x,y)=>x.diff-y.diff)[0];
 }
 function doArrange(){
   if(S.players.length<4){alert('至少需要 4 位球員才能排場');return;}
@@ -739,7 +926,8 @@ function doArrange(){
 
   S.players.forEach(p=>p.isLate=false);   // 排場時清掉總名單的晚到標記
 
-  const pool=[...S.players].map(p=>({...p,isLate:false})).sort((a,b)=>b.level-a.level);
+  let pool=[...S.players].map(p=>({...p,isLate:false})).sort((a,b)=>b.level-a.level);
+  pool=orderWithPairs(pool);
   const n=Math.min(S.numCourts,Math.floor(pool.length/4));
   for(let i=0;i<n;i++){
     const m=bestMatch4(pool.splice(0,4));
@@ -795,6 +983,8 @@ function sortQueue(){
     if(ca!==cb)return ca-cb;                       // 上場少的優先
     return b.level-a.level;
   });
+  const ordered=orderWithPairs(S.nextQueue.slice());   // 綁定的兩人排在一起
+  S.nextQueue.splice(0,S.nextQueue.length,...ordered);
   for(let k=0;k<nextGroups();k++){
     const m=bestMatch4(S.nextQueue.slice(k*4,k*4+4));
     S.nextQueue.splice(k*4,4,...m.tA,...m.tB);
@@ -880,6 +1070,38 @@ function setPlayer(src,p){
     S.nextQueue[src.idx]=p;
   }
 }
+/* 交換兩個位置；只要動到候補區（含下一場），就鎖定順序 */
+function swapSlots(s1,s2){
+  const p1=getPlayer(s1),p2=getPlayer(s2);
+  setPlayer(s1,p2);
+  setPlayer(s2,p1);
+  if(s1.type==='queue'||s2.type==='queue')S.nextPinned=true;
+}
+/* 同隊的另一個位置（球場：同隊另一格；候補：2 人一格的相鄰位置） */
+function mateOf(src){
+  if(src.type==='court')return {type:'court',courtId:src.courtId,team:src.team,idx:1-src.idx};
+  const j=src.idx^1;
+  return j<S.nextQueue.length?{type:'queue',idx:j}:null;
+}
+/* 依名字找出球員目前的位置 */
+function findLoc(name){
+  for(const c of S.courts){
+    for(let i=0;i<c.teamA.length;i++)if(c.teamA[i].name===name)return {type:'court',courtId:c.id,team:'A',idx:i};
+    for(let i=0;i<c.teamB.length;i++)if(c.teamB[i].name===name)return {type:'court',courtId:c.id,team:'B',idx:i};
+  }
+  const qi=S.nextQueue.findIndex(p=>p.name===name);
+  return qi>=0?{type:'queue',idx:qi}:null;
+}
+/* 把 name 的搭檔拉到 name 的隊友位置（原本坐在那裡的人，換去搭檔原來的位置） */
+function pullPartner(name){
+  const pn=partnerOf(name);
+  if(!pn)return;
+  const me=findLoc(name), pl=findLoc(pn);
+  if(!me||!pl)return;
+  const target=mateOf(me);
+  if(!target||srcKey(target)===srcKey(pl))return;
+  swapSlots(pl,target);
+}
 function clickPill(srcEncoded){
   const src=JSON.parse(decodeURIComponent(srcEncoded));
 
@@ -897,13 +1119,20 @@ function clickPill(srcEncoded){
     return;
   }
 
-  const pA=getPlayer(swapSrc);
+  const a=swapSrc;
+  const pA=getPlayer(a);
   const pB=getPlayer(src);
-  setPlayer(swapSrc,pB);
-  setPlayer(src,pA);
 
-  // 只要動到候補區（含下一場），就鎖定順序
-  if(swapSrc.type==='queue'||src.type==='queue')S.nextPinned=true;
+  swapSlots(a,src);
+
+  // 有綁定的人被換走時，搭檔跟著一起換
+  // （兩人互為搭檔，或兩個位置本來就是同隊隊友時，單純互換就好）
+  const mateA=mateOf(a);
+  const sameTeam=mateA && srcKey(mateA)===srcKey(src);
+  if(pA && pB && partnerOf(pA.name)!==pB.name && !sameTeam){
+    pullPartner(pA.name);
+    pullPartner(pB.name);
+  }
 
   swapSrc=null;
   save();
@@ -920,6 +1149,7 @@ function renderSwapBar(){
   const loc=swapSrc.type==='court'
     ? `球場 ${swapSrc.courtId} 隊${swapSrc.team==='A'?'A':'B'}`
     : (swapSrc.idx<nextGroups()*4 ? `下一場 第${Math.floor(swapSrc.idx/4)+1}組` : '候補區');
+  const pn=partnerOf(p.name);
 
   el.innerHTML=`
     <div class="swap-bar">
@@ -927,7 +1157,7 @@ function renderSwapBar(){
       <span class="swap-bar-label">調換模式</span>
       <span class="swap-selected-pill" style="background:${c.bg};color:${c.fg}">${p.name} · Lv${p.level}</span>
       <span class="subtle" style="color:#a06000">來自 ${loc}</span>
-      <span class="swap-hint">→ 點擊另一位球員完成調換</span>
+      <span class="swap-hint">→ 點擊另一位球員完成調換${pn?`（搭檔 ${pn} 會一起換）`:''}</span>
       <button class="btn btn-orange btn-sm" onclick="swapSrc=null;renderSwapBar();renderCourts()">取消</button>
     </div>
   `;
@@ -957,7 +1187,7 @@ function renderCourts(){
         ? '點擊此球員進行調換'
         : '點擊選取，再點另一位球員即可調換';
 
-    const lateMark = p.isLate ? ' 🆕' : '';
+    const lateMark = (p.isLate ? ' 🆕' : '') + (partnerOf(p.name) ? ' 🔗' : '');
     return `<span class="${cls}" style="${pStyle(p.level)}" onclick="clickPill('${srcEncoded}')" title="${title}">${p.name} · ${p.level}${lateMark}</span>`;
   }
 
@@ -990,6 +1220,7 @@ function renderCourts(){
             <span style="font-size:12px;color:#6c7a73;min-width:58px;font-weight:700">隊伍 A (${sA})</span>
             ${pillsA}
           </div>
+          <div class="net"></div>
           <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
             <span style="font-size:12px;color:#6c7a73;min-width:58px;font-weight:700">隊伍 B (${sB})</span>
             ${pillsB}
@@ -1087,10 +1318,11 @@ function resetNext(){
 
 /* today history */
 function archiveTodayIfNeeded(){
-  if(!S.gameLog.length)return;
+  if(!S.gameLog.length && !S.ballCount)return;
   S.archives[TODAY]={
     history:deepClone(S.history),
-    gameLog:deepClone(S.gameLog)
+    gameLog:deepClone(S.gameLog),
+    ballCount:S.ballCount||0
   };
 }
 function clearHistory(){
@@ -1100,11 +1332,25 @@ function clearHistory(){
 
   S.history={};
   S.gameLog=[];
+  S.ballCount=0;
   gameSeq=0;
 
   save();
   renderHistory();
   renderArchive();
+}
+
+function adjBalls(n){
+  S.ballCount=Math.max(0,(Number(S.ballCount)||0)+n);
+  save();
+  renderHistory();
+}
+function setBalls(v){
+  let n=parseInt(v,10);
+  if(Number.isNaN(n))n=0;
+  S.ballCount=Math.max(0,n);
+  save();
+  renderHistory();
 }
 
 function updateHistoryLevel(encodedName,newLevel){
@@ -1186,6 +1432,27 @@ function renderHistory(){
     <div class="sc"><div class="sn">${S.gameLog.length}</div><div class="sl">完成場次</div></div>
     <div class="sc"><div class="sn">${totalPPL}</div><div class="sl">總上場人次</div></div>
     <div class="sc"><div class="sn">${maxCt}</div><div class="sl">最多上場次</div></div>
+    <div class="sc"><div class="sn">${S.ballCount||0}</div><div class="sl">今日用球（顆）</div></div>
+  `;
+
+  const balls=S.ballCount||0;
+  const avgTxt=S.gameLog.length ? `平均每場 ${(balls/S.gameLog.length).toFixed(1)} 顆` : '完成場次後會顯示平均每場用球';
+  document.getElementById('ball-box').innerHTML=`
+    <div class="card">
+      <div class="section-title">今日用球</div>
+      <div class="row-between">
+        <div class="counter-box">
+          <button class="btn btn-red btn-sm" onclick="adjBalls(-1)" aria-label="用球減一">－</button>
+          <input type="number" min="0" step="1" value="${balls}"
+            style="width:80px;padding:7px 8px;text-align:center;font-weight:900;font-size:20px;color:var(--mint-deep)"
+            onchange="setBalls(this.value)" />
+          <span style="font-size:13px;font-weight:700">顆</span>
+          <button class="btn btn-green btn-sm" onclick="adjBalls(1)" aria-label="用球加一">＋</button>
+        </div>
+        <button class="btn btn-amber btn-sm" onclick="adjBalls(12)">＋12 顆（一桶）</button>
+      </div>
+      <div class="subtle mt8">${avgTxt}</div>
+    </div>
   `;
 
   const sorted=entries.sort((a,b)=>b[1].count-a[1].count);
@@ -1316,7 +1583,7 @@ function renderArchive(){
         <div class="row-between">
           <div>
             <div style="font-weight:800;font-size:16px">${date}</div>
-            <div class="archive-mini">球員 ${entries.length} 位 ｜ 場次 ${log.length} 場</div>
+            <div class="archive-mini">球員 ${entries.length} 位 ｜ 場次 ${log.length} 場 ｜ 用球 ${data.ballCount||0} 顆</div>
           </div>
           <button class="btn btn-red btn-sm" onclick="deleteArchive('${date}')">刪除</button>
         </div>
